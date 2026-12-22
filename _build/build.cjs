@@ -2,7 +2,7 @@
    Форма, підвал і шапка беруться з index.html, щоб контакти були в одному місці. */
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..'), SITE = 'https://avtoshop.store/';
-const V = '20261223-1';
+const V = '20261223-2';
 const { pages, UPDATED, UPDATED_UA } = require('./pages.cjs');
 const index = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
@@ -10,7 +10,7 @@ const plain = s => s.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s
 const ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 
 /* шляхи з кореня: сторінки лежать у підпапках */
-const rooted = h => h.replace(/(src|href|data-video|data-video-sm)="(assets|media)\//g, '$1="/$2/').replace(/href="\.\/"/g, 'href="/"');
+const rooted = h => h.replace(/(src|href|data-video|data-video-sm)="(assets|media)\//g, '$1="/$2/').replace(/srcset="media([^"]*), media/g, 'srcset="/media$1, /media').replace(/href="\.\/"/g, 'href="/"');
 const cut = (from, to) => { const a = index.indexOf(from), b = index.indexOf(to, a); if (a < 0 || b < 0) throw new Error('Не знайдено блок ' + from); return index.slice(a, b + to.length); };
 const form = rooted(cut('<section class="lot-submit"', '</section>'))
   .replace(/<p class="eyebrow">04 · Telegram<\/p>/, '<p class="eyebrow">Заявка</p>');
@@ -47,10 +47,10 @@ const head = p => {
 <meta property="og:image" content="${SITE + p.img}">
 <meta property="og:locale" content="uk_UA">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/kibertracklogo.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Onest:wght@400;500;600&display=swap">
+<link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<link rel="preload" href="/assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css?v=${V}">
 <script type="application/ld+json">${JSON.stringify(graph)}</script>
 </head>`;
@@ -60,7 +60,7 @@ const NAV = [['avto-zi-ssha-pid-klyuch', 'Під ключ'], ['skilky-koshtuye-p
 const nav = slug => `<a class="skip" href="#main">До основного вмісту</a>
 <header class="nav nav--over" data-open="false">
   <div class="wrap nav__in">
-    <a class="logo nav__brand" href="/" aria-label="AMERICAN DREAM — на головну"><img class="logo__image" src="/assets/kibertracklogo.webp" alt="AMERICAN DREAM — авто з США" decoding="async"><span class="logo__word">AMERICAN DREAM</span></a>
+    <a class="logo nav__brand" href="/" aria-label="AMERICAN DREAM — на головну"><img class="logo__image" src="/assets/logo-nav.webp" width="122" height="42" alt="AMERICAN DREAM — авто з США" decoding="async"><span class="logo__word">AMERICAN DREAM</span></a>
     <nav class="nav__links" aria-label="Основне меню">${NAV.map(([s, t]) => `<a href="/${s}/"${s === slug ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
     <a class="btn btn--sm nav__cta" href="#telegram"><span>Залишити заявку</span></a>
     <button class="nav__burger" type="button" aria-expanded="false" aria-label="Меню">
@@ -129,3 +129,4 @@ for (const p of pages) {
   console.log(p.slug, 'title', p.title.length, 'desc', p.desc.length, 'words', plain(h.slice(h.indexOf('<main'), h.indexOf('lot-submit'))).split(' ').length);
 }
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', ...pages.map(p => p.slug + '/')].map(s => `  <url><loc>${SITE}${s}</loc><lastmod>${UPDATED}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(ROOT, 'llms.txt'), `# AMERICAN DREAM (avtoshop.store)\n\n> Підбір і доставка авто зі США в Україну: перевірка лота Copart або IAAI, розрахунок повної суми, викуп, доставка, розмитнення.\n\nКонтакти: +380 73 118 32 20, Telegram https://t.me/akim0905\n\n## Сторінки\n\n${pages.map(p => `- [${p.crumb}](${SITE}${p.slug}/): ${p.desc}`).join('\n')}\n`);

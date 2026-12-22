@@ -1,3 +1,11 @@
+/* шрифти лежать на сайті: без зайвих запитів до Google Fonts */
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/manrope-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/manrope-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/manrope-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Onest'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/onest-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Onest'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/onest-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Onest'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/onest-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 /* ---------------------------------------------------------------------------
    EVOLT - електромобілі та енергія для дому
    Мова макета: великий кадр, тиха типографіка, тонкі лінії замість карток із
@@ -89,7 +97,7 @@ a { color: inherit; }
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
-  font-weight: 450;
+  font-weight: 500;
   letter-spacing: -0.022em;
   line-height: 1.08;
   margin: 0;
@@ -100,13 +108,13 @@ h1, h2, h3, h4 {
   font-size: clamp(2.4rem, 4.6vw, 4.4rem);
   line-height: 1.02;
   letter-spacing: -0.03em;
-  font-weight: 450;
+  font-weight: 500;
 }
 
 /* Великий типографічний блок - окремий прийом, не заголовок секції. */
 .statement {
   font-family: var(--font-display);
-  font-weight: 450;
+  font-weight: 500;
   font-size: clamp(1.75rem, 3.4vw, 3.1rem);
   line-height: 1.16;
   letter-spacing: -0.028em;
@@ -830,7 +838,7 @@ p:last-child { margin-bottom: 0; }
   color: var(--ink-3);
   font-variant-numeric: tabular-nums;
 }
-.note__t { font-family: var(--font-display); font-size: 1.1875rem; font-weight: 450; }
+.note__t { font-family: var(--font-display); font-size: 1.1875rem; font-weight: 500; }
 .note__d { grid-column: 2; color: var(--ink-2); font-size: 0.9688rem; line-height: 1.65; }
 
 /* перелік фактів у дві колонки з тонкими лініями */
@@ -848,7 +856,7 @@ p:last-child { margin-bottom: 0; }
 .section--ink .row { border-color: rgba(255,255,255,.16); }
 .section--ink .row:hover { background: rgba(255,255,255,.04); }
 .row__n { color: var(--ink-3); font-variant-numeric: tabular-nums; font-size: 0.9375rem; }
-.row__t { font-family: var(--font-display); font-size: clamp(1.2rem, 1.6vw, 1.55rem); font-weight: 450; letter-spacing: -0.02em; }
+.row__t { font-family: var(--font-display); font-size: clamp(1.2rem, 1.6vw, 1.55rem); font-weight: 500; letter-spacing: -0.02em; }
 .row__d { color: var(--ink-2); font-size: 0.9688rem; line-height: 1.65; }
 .section--ink .row__d { color: rgba(255,255,255,.82); }
 .section--ink .row__n { color: rgba(255,255,255,.64); }
@@ -928,7 +936,7 @@ p:last-child { margin-bottom: 0; }
 .card__title {
   font-family: var(--font-display);
   font-size: clamp(1.35rem, 1.6vw, 1.6rem);
-  font-weight: 450;
+  font-weight: 500;
   letter-spacing: -0.02em;
 }
 .card__title a {
@@ -980,7 +988,7 @@ p:last-child { margin-bottom: 0; }
 .price { min-width: 0; }
 .price b {
   display: block;
-  font: 450 1.45rem/1.2 var(--font-display);
+  font: 500 1.45rem/1.2 var(--font-display);
   letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
 }
@@ -1269,7 +1277,7 @@ dialog.lightbox::backdrop { background: rgba(10,12,14,.9); }
   position: relative;
   font-family: var(--font-display);
   font-size: clamp(1.05rem, 1.35vw, 1.3rem);
-  font-weight: 450;
+  font-weight: 500;
   letter-spacing: -0.015em;
   transition: color .3s var(--ease);
 }
@@ -1389,7 +1397,7 @@ dialog.lightbox::backdrop { background: rgba(10,12,14,.9); }
 
 .foot__claim {
   font-family: var(--font-display);
-  font-weight: 450;
+  font-weight: 500;
   font-size: clamp(1.6rem, 2.6vw, 2.5rem);
   line-height: 1.12;
   letter-spacing: -0.028em;
@@ -1675,7 +1683,7 @@ select { cursor: pointer; }
 
 .guides { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin-top: clamp(24px, 3vw, 44px); border: 1px solid var(--line-2); background: var(--line-2); }
 .guide { position: relative; display: flex; flex-direction: column; gap: 10px; min-height: 170px; padding: 24px 24px 60px; background: var(--paper); text-decoration: none; transition: background-color .35s var(--ease), color .35s var(--ease); }
-.guide strong { font: 450 1.2rem/1.25 var(--font-display); letter-spacing: -.015em; }
+.guide strong { font: 500 1.2rem/1.25 var(--font-display); letter-spacing: -.015em; }
 .guide span { color: var(--ink-2); font-size: .9rem; line-height: 1.5; transition: color .35s var(--ease); }
 .guide svg { position: absolute; left: 24px; bottom: 24px; width: 18px; height: 18px; transition: transform .3s var(--ease); }
 @media (hover: hover) { .guide:hover { background: var(--accent); color: #fff; } .guide:hover span { color: rgba(255,255,255,.82); } .guide:hover svg { transform: translateX(5px); } }
@@ -1689,7 +1697,7 @@ select { cursor: pointer; }
 .tcalc .field input, .tcalc .field select { width: 100%; min-width: 0; font-size: 1.125rem; padding-block: 10px; font-variant-numeric: tabular-nums; }
 .tcalc__note { margin-top: 26px; color: var(--ink-3); font-size: .8438rem; }
 .tcalc__out { display: flex; flex-direction: column; padding: clamp(24px, 3.6vw, 56px); background: #20262d; color: #fff; }
-.tcalc__sum { margin: 0; font: 450 clamp(2.6rem, 5vw, 4.4rem)/1 var(--font-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.tcalc__sum { margin: 0; font: 500 clamp(2.6rem, 5vw, 4.4rem)/1 var(--font-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .tcalc__out dl { margin: 28px 0 0; border-top: 1px solid rgba(255,255,255,.2); }
 .tcalc__out dl > div { display: flex; justify-content: space-between; gap: 18px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.2); }
 .tcalc__out dt { color: rgba(255,255,255,.8); }
