@@ -52,7 +52,7 @@ const ruHome = (() => {
   const keep = [];
   const hold = s => '<!--K' + (keep.push(s) - 1) + '-->';
   html = swap(html, /<nav class="nav__links"[\s\S]*?<\/nav>/, hold(navLinks(u, '')));
-  html = swap(html, /<div class="guides">[\s\S]*?<\/div>/, hold(`<div class="guides">\n      ${[...ruPages].sort((a, b) => !b.nav - !a.nav).map(p => guide(u, p)).join('\n      ')}\n    </div>`));
+  html = swap(html, /<div class="guides">[\s\S]*?<\/div>/, hold(`<div class="guides">\n      ${[...ruPages].sort((a, b) => !a.nav - !b.nav).map(p => guide(u, p)).join('\n      ')}\n    </div>`));
   const lists = [[li('#copart', 'Выбор лота'), li('#catalog', 'Автомобили'), ...lis(inFoot)], lis(ruPages.map(p => p.slug).filter(s => !inFoot.includes(s)))];
   let k = 0;
   html = html.replace(/(<\/h4><ul>)[\s\S]*?(<\/ul>)/g, (m, a, b) => k < 2 ? a + hold('\n          ' + lists[k++].join('\n          ') + '\n        ') + b : m);
