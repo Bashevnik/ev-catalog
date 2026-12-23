@@ -26,6 +26,7 @@
 
   if (typeof module === 'object' && module.exports) { module.exports = { duties: duties, age: age }; return; }
 
+  root.avtoDuties = duties; // для turnkey.js
   var f = root.document.querySelector('[data-duty-calc]');
   if (!f) return;
   var out = root.document.querySelector('[data-duty-out]');

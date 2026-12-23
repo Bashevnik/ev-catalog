@@ -2,7 +2,7 @@
    Форма, підвал і шапка беруться з index.html, щоб контакти були в одному місці. */
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..'), SITE = 'https://avtoshop.store/';
-const V = '20261223-3';
+const V = '20261223-4';
 const { pages, UPDATED, UPDATED_UA } = require('./pages.cjs');
 const index = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
@@ -117,7 +117,7 @@ ${form}
 </main>
 ${foot}
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
-<script src="/assets/app.js?v=${V}" defer></script>${p.calc ? `\n<script src="/assets/calc.js?v=${V}" defer></script>` : ''}${p.vin ? `\n<script src="/assets/vin.js?v=${V}" defer></script>` : ''}
+<script src="/assets/app.js?v=${V}" defer></script>${p.calc ? `\n<script src="/assets/calc.js?v=${V}" defer></script>` : ''}${p.turnkey ? `\n<script src="/assets/calc.js?v=${V}" defer></script>\n<script src="/assets/turnkey.js?v=${V}" defer></script>` : ''}${p.vin ? `\n<script src="/assets/vin.js?v=${V}" defer></script>` : ''}
 </body>
 </html>
 `;

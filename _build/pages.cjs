@@ -37,7 +37,7 @@ const steps = (id, eyebrow, h2, list) => `
   </div>
 </section>`;
 const link = (h, t) => `<a href="${h}">${t}</a>`;
-const COST = '/skilky-koshtuye-pryhnaty-avto-zi-ssha/', CALC = '/kalkulyator-rozmytnennya-avto/', KEY = '/avto-zi-ssha-pid-klyuch/', EVP = '/elektromobili-zi-ssha/', AUC = '/yak-kupyty-avto-na-copart-iaai/', MIL = '/rozmytnennya-avto-dlya-viyskovykh/';
+const COST = '/skilky-koshtuye-pryhnaty-avto-zi-ssha/', CALC = '/kalkulyator-rozmytnennya-avto/', KEY = '/avto-zi-ssha-pid-klyuch/', EVP = '/elektromobili-zi-ssha/', AUC = '/yak-kupyty-avto-na-copart-iaai/', MIL = '/rozmytnennya-avto-dlya-viyskovykh/', FULL = '/kalkulyator-avto-zi-ssha/';
 
 /* ---- наскрізний приклад: ставка $8 000 на IAAI, бензин 2.0, 2022 рік, оформлення у 2027 */
 const bid = 8000, fees = 925 + 105 + 20, ship = 3500;
@@ -59,7 +59,7 @@ const ice = duties({ value: 15000, fuel: 'petrol', cc: 2000, made: 2023, year: 2
 
 const pages = [
 {
-  slug: 'avto-zi-ssha-pid-klyuch', rel: ['skilky-koshtuye-pryhnaty-avto-zi-ssha','perevirka-avto-za-vin-kodom','reyestratsiya-avto-zi-ssha','avto-zi-ssha-do-10000-dolariv'], type: 'Service', crumb: 'Авто зі США під ключ',
+  slug: 'avto-zi-ssha-pid-klyuch', rel: ['kalkulyator-avto-zi-ssha','skilky-koshtuye-pryhnaty-avto-zi-ssha','perevirka-avto-za-vin-kodom','reyestratsiya-avto-zi-ssha','avto-zi-ssha-do-10000-dolariv'], type: 'Service', crumb: 'Авто зі США під ключ',
   title: 'Авто з Америки (США) під ключ: етапи, строки, розрахунок',
   desc: 'Авто з Америки під ключ з Copart та IAAI: перевірка лота, викуп, доставка, розмитнення. Рахуємо суму під конкретний лот до угоди. Надішліть посилання.',
   h1: 'Авто зі США під&nbsp;ключ', sub: 'Везете авто з Америки вперше? Перевіряємо лот, рахуємо повну суму, викуповуємо й доставляємо в Україну. Ви знаєте бюджет до ставки, а не після.',
@@ -95,7 +95,7 @@ const pages = [
         <li><strong>Розмір.</strong> Великий позашляховик займає більше місця в контейнері.</li>
         <li><strong>Пошкодження.</strong> Дешевий лот з дорогим ремонтом часто програє дорожчому, але цілому.</li>
       </ul>
-      <p>Усі статті витрат із цифрами є на сторінці ${link(COST, '«Скільки коштує пригнати авто зі США»')}, а митні платежі порахує ${link(CALC, 'наш калькулятор')}.</p>`)
+      <p>Усі статті витрат із цифрами є на сторінці ${link(COST, '«Скільки коштує пригнати авто зі США»')}, а суму за вашою ставкою порахує ${link(FULL, 'калькулятор авто зі США')}.</p>`)
   + sec('ask', 'Перед договором', 'Що спитати в будь-якого підрядника', `
       <ol class="nums">
         <li>Які рядки входять у суму, а які доплачую я?</li>
@@ -115,7 +115,7 @@ const pages = [
   ],
 },
 {
-  slug: 'skilky-koshtuye-pryhnaty-avto-zi-ssha', rel: ['kalkulyator-rozmytnennya-avto','avto-zi-ssha-do-10000-dolariv','rozmytnennya-avto','reyestratsiya-avto-zi-ssha'], type: 'Article', crumb: 'Скільки коштує пригнати авто зі США',
+  slug: 'skilky-koshtuye-pryhnaty-avto-zi-ssha', rel: ['kalkulyator-avto-zi-ssha','kalkulyator-rozmytnennya-avto','avto-zi-ssha-do-10000-dolariv','rozmytnennya-avto','reyestratsiya-avto-zi-ssha'], type: 'Article', crumb: 'Скільки коштує пригнати авто зі США',
   title: 'Скільки коштує пригнати авто зі США в Україну у 2027 році',
   desc: `Повний розклад витрат: аукціонний збір, доставка, мито, акциз, ПДВ, пенсійний збір. Приклад: ставка $8 000 дає близько $${r100(exSum).toLocaleString('uk-UA').replace(/\s/g, ' ')} до реєстрації.`,
   h1: 'Скільки коштує пригнати авто зі&nbsp;США', sub: `Коротка відповідь: у 2–3 рази більше за ставку на аукціоні. Ставка ${$(bid)} за бензинове авто 2.0 дає близько ${$(r100(exSum))} до реєстрації в Україні.`,
@@ -140,7 +140,7 @@ const pages = [
         ['Сертифікат і реєстрація, орієнтовно', $(paper)],
         ['<b>Разом до ремонту</b>', `<b>${$(exSum)}</b>`],
       ], 'Повний розрахунок авто за $8 000')}
-      <p>У таблиці немає збору за онлайн-ставку, ремонту й оплати послуг компанії. Нашу послугу називаємо в розрахунку під конкретний лот, до підписання договору.</p>`)
+      <p>У таблиці немає збору за онлайн-ставку, ремонту й оплати послуг компанії. Нашу послугу називаємо в розрахунку під конкретний лот, до підписання договору. Свою ставку підставте в ${link(FULL, 'калькулятор авто зі США під ключ')}.</p>`)
   + sec('auction', 'Стаття 1', 'Аукціонний збір', `
       <p>Аукціон бере гроші з покупця понад ставку. IAAI публікує тарифи відкрито, у Copart схожа ступінчаста таблиця, вона залежить від типу акаунта й документів на авто.</p>
       ${table(['Ціна продажу', 'Збір покупця IAAI'], [
@@ -192,7 +192,7 @@ const pages = [
   ],
 },
 {
-  slug: 'kalkulyator-rozmytnennya-avto', rel: ['rozmytnennya-avto','rozmytnennya-hibryda','skilky-koshtuye-pryhnaty-avto-zi-ssha','rozmytnennya-avto-dlya-viyskovykh'], type: 'WebApplication', crumb: 'Калькулятор розмитнення авто', calc: true,
+  slug: 'kalkulyator-rozmytnennya-avto', rel: ['kalkulyator-avto-zi-ssha','rozmytnennya-avto','rozmytnennya-hibryda','skilky-koshtuye-pryhnaty-avto-zi-ssha','rozmytnennya-avto-dlya-viyskovykh'], type: 'WebApplication', crumb: 'Калькулятор розмитнення авто', calc: true,
   title: 'Розмитнення авто: калькулятор 2027 онлайн, мито, акциз, ПДВ',
   desc: 'Порахуйте розмитнення авто онлайн: мито, акциз, ПДВ і пенсійний збір за ставками 2026–2027 років і курсом НБУ. Бензин, дизель, гібрид, електро.',
   h1: 'Розмитнення авто: калькулятор онлайн', sub: 'Мито, акциз, ПДВ і пенсійний збір за чинними ставками та курсом НБУ на сьогодні. Для бензину, дизеля, гібридів та електромобілів.',
@@ -251,7 +251,7 @@ const pages = [
       ${table(['Рік випуску', 'У 2026', 'У 2027'], [2025, 2023, 2021, 2018, 2015].map(m => [String(m), String(Math.max(1, 2026 - m - 1)), String(2027 - m - 1)]), 'Коефіцієнт віку для акцизу')}`)
   + sec('samples', 'Приклади', 'Скільки коштує розмитнити авто у 2027 році', `
       ${table(['Авто', 'Митна вартість', 'Мито', 'Акциз', 'ПДВ', 'Разом'], cars.map(([t, i, d]) => [t, $(i.value), $(d.duty), $(d.excise), $(d.vat), `<b>${$(d.customs)}</b>`]), 'Готові розрахунки за курсом НБУ на 23.12.2026')}
-      <p>Усі інші витрати, від аукціонного збору до реєстрації, розібрано на сторінці ${link(COST, '«Скільки коштує пригнати авто зі США»')}.</p>
+      <p>Щоб порахувати всю суму від ставки до реєстрації, відкрийте ${link(FULL, 'калькулятор авто зі США під ключ')}. Кожну статтю витрат розібрано на сторінці ${link(COST, '«Скільки коштує пригнати авто зі США»')}.</p>
       <p class="sources">Джерела: ${L.tariff}, товарна позиція 8703; ${L.pku}, пп. 215.3.5-1, п. 190.1 і 193.1; ${L.mku}, ст. 58; ${L.pf}, п. 12–13; ${L.pf27}.</p>`, 'section--paper2'),
   faqTitle: 'Про розмитнення авто',
   faq: [
@@ -415,4 +415,5 @@ const pages = [
 },
 ];
 pages.push(...require('./pages2.cjs')({ sec, brief, steps, table, link, src, L, R, $, n, duties, paper, COST, CALC, KEY, EVP, AUC, MIL, UPDATED_UA }));
+pages.push(...require('./pages3.cjs')({ sec, brief, table, link, L, R, $, n, COST, CALC, KEY, AUC, low, high }));
 module.exports = { pages, UPDATED, UPDATED_UA };

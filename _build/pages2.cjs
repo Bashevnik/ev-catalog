@@ -157,7 +157,7 @@ return [
   ],
 },
 {
-  slug: 'avto-zi-ssha-do-10000-dolariv', type: 'Article', crumb: 'Авто зі США до 10 000 доларів', rel: ['skilky-koshtuye-pryhnaty-avto-zi-ssha', 'kalkulyator-rozmytnennya-avto', 'perevirka-avto-za-vin-kodom', 'elektromobili-zi-ssha'],
+  slug: 'avto-zi-ssha-do-10000-dolariv', type: 'Article', crumb: 'Авто зі США до 10 000 доларів', rel: ['kalkulyator-avto-zi-ssha', 'skilky-koshtuye-pryhnaty-avto-zi-ssha', 'kalkulyator-rozmytnennya-avto', 'perevirka-avto-za-vin-kodom', 'elektromobili-zi-ssha'],
   title: 'Авто зі США до 10 000 доларів: що реально купити під ключ',
   desc: 'Яку ставку зробити на аукціоні, щоб авто зі США вийшло до 10 000 доларів з доставкою й розмитненням. Розрахунок для бензину 1.5, 2.0, 2.5 та електро.',
   h1: 'Авто зі&nbsp;США до&nbsp;10&nbsp;000&nbsp;доларів', sub: `Щоб вкластися в $10&nbsp;000 з митницею, ставка за бензинове 2.0 2019 року має бути до ${$(b20)}. Ось звідки ця цифра.`,
