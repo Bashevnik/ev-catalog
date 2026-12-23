@@ -32,8 +32,8 @@ return [{
         <div class="tcalc__grid">
           <div class="field"><label for="t-bid">Ставка на аукціоні, $</label><input id="t-bid" name="bid" type="text" inputmode="decimal" value="${car.bid}"></div>
           <div class="field"><label for="t-ship">Доставка до кордону України, $</label><input id="t-ship" name="ship" type="text" inputmode="decimal" value="3500"></div>
-          <div class="field"><label for="t-auction">Збір аукціону</label><select id="t-auction" name="auction"><option value="iaai">За шкалою IAAI</option><option value="own">Copart або своя сума</option></select></div>
-          <div class="field" data-fee hidden><label for="t-fee">Збір аукціону, $</label><input id="t-fee" name="fee" type="text" inputmode="decimal"></div>
+          <div class="field"><label for="t-auction">Збір аукціону</label><select id="t-auction" name="auction"><option value="iaai">IAAI</option><option value="own">Своя сума</option></select></div>
+          <div class="field" data-fee hidden><label for="t-fee">Усі збори аукціону разом, $</label><input id="t-fee" name="fee" type="text" inputmode="decimal"></div>
           <div class="field"><label for="t-fuel">Двигун</label><select id="t-fuel" name="fuel"><option value="petrol">Бензин</option><option value="diesel">Дизель</option><option value="hybrid">Гібрид</option><option value="electric">Електро</option></select></div>
           <div class="field" data-cc><label for="t-cc">Об’єм, см³</label><input id="t-cc" name="cc" type="text" inputmode="numeric" value="${car.cc}"></div>
           <div class="field" data-kwh hidden><label for="t-kwh">Батарея, кВт·год</label><input id="t-kwh" name="kwh" type="text" inputmode="decimal" value="75"></div>
@@ -87,7 +87,7 @@ return [{
       ${table(['Двигун', 'Митниця', 'Пенсійний збір', 'Разом'], kinds.map(([t, r]) => [t, $(r.d.customs), $(r.d.pension), `<b>${$(r.total)}</b>`]), 'Та сама ставка $6 000 і 2021 рік, різні двигуни')}
       <p>Потрібна лише митна частина або формула акцизу? Для цього є окремий ${link(CALC, 'калькулятор розмитнення')}.</p>`)
   + sec('fee', 'Аукціон', 'Який збір IAAI закладено в розрахунок', `
-      <p>Калькулятор бере стандартну шкалу IAAI для покупців з бізнес-ліцензією, які купують небагато авто. Вона діє з 4 листопада 2024 року. Якщо ваш посередник має інший тариф, виберіть «Copart або своя сума» і впишіть його.</p>
+      <p>Калькулятор бере стандартну шкалу IAAI для покупців з бізнес-ліцензією, які купують небагато авто. Вона діє з 4 листопада 2024 року. Якщо ваш посередник має інший тариф, виберіть «Своя сума» і впишіть його.</p>
       ${table(['Ціна продажу', 'Збір'], steps.map(([b, v], k) => [span(b, steps[k + 1] ? steps[k + 1][0] : 15000), $(v)]).concat([['від $15&nbsp;000', '7,5% від ціни']]), 'Збір покупця IAAI, без $105 і $20')}
       <p>Для ставок до $1&nbsp;000 шкала теж врахована. Окремо IAAI бере збір за онлайн-ставку й паливну надбавку: їхніх сум у тексті тарифів немає, тому впишіть їх у поле «Інші збори аукціону», коли знатимете.</p>
       <p>Таблиці Copart ми не наводимо, бо не змогли звірити її з першоджерелом. Візьміть збір із розрахунку для вашого акаунта. Чим відрізняються майданчики, читайте в гайді ${link(AUC, 'про купівлю на Copart та IAAI')}.</p>`, 'section--paper2')
@@ -103,7 +103,7 @@ return [{
   faq: [
     ['Як порахувати авто зі США під ключ?', `До ставки додайте збори аукціону й доставку до кордону. Від цієї суми рахують мито, акциз і ПДВ, потім додають пенсійний збір і реєстрацію. Ставка ${$(car.bid)} за бензинове 2.5 2021 року дає близько ${about(x.total)} без ремонту й послуги компанії.`],
     ['Чи є калькулятор доставки авто зі США в Україну?', `Окремого тарифу за штатами тут немає: доставку ви вписуєте самі. Орієнтир за оглядом carVertical: ${range} за весь шлях. Точну суму дає перевізник за адресою майданчика й розміром авто.`],
-    ['Чи підходить калькулятор для Copart?', 'Так, якщо вписати збір Copart вручну: виберіть «Copart або своя сума». Доставка й митниця рахуються однаково для обох аукціонів.'],
+    ['Чи підходить калькулятор для Copart?', 'Так, якщо вписати збір Copart вручну: виберіть «Своя сума». Доставка й митниця рахуються однаково для обох аукціонів.'],
     ['Скільки коштує під ключ електромобіль зі США?', `За ставки ${$(car.bid)}, батареї 75 кВт·год і 2021 року випуску близько ${about(ev.total)} до ремонту. Мито 0%, пенсійного збору немає, але ПДВ 20% сплачують.`],
     ['Чому підсумок відрізняється від пропозиції компанії?', 'Порівняйте рядки, а не суми. Найчастіше різниця в доставці, послузі компанії, ремонті або в тому, чи враховано пенсійний збір.'],
   ],
