@@ -29,6 +29,8 @@
   root.avtoDuties = duties; // для turnkey.js
   var f = root.document.querySelector('[data-duty-calc]');
   if (!f) return;
+  var ru = root.document.documentElement.lang === 'ru'; // сторінки /ru/
+  var t = function (uk, r) { return ru ? r : uk; };
   var out = root.document.querySelector('[data-duty-out]');
   var $ = function (n) { return f.elements[n]; };
   var usdf = function (n) { return '$' + Math.round(n).toLocaleString('uk-UA'); };
@@ -53,7 +55,7 @@
     var send = out.querySelector('[data-duty-send]');
     if (!ok) {
       ['customs', 'duty', 'excise', 'vat', 'pension', 'sum'].forEach(function (k) { set(k, '—'); });
-      set('hint', 'Заповніть ціну, рік випуску й двигун.');
+      set('hint', t('Заповніть ціну, рік випуску й двигун.', 'Укажите цену, год выпуска и двигатель.'));
       send.href = 'https://t.me/akim0905';
       return;
     }
@@ -63,13 +65,13 @@
     set('excise', usdf(r.excise));
     set('vat', usdf(r.vat));
     set('pension', r.rate ? usdf(r.pension) : '$0');
-    set('prate', r.rate ? r.rate + '%' : 'звільнено');
+    set('prate', r.rate ? r.rate + '%' : t('звільнено', 'освобождён'));
     set('sum', usdf(i.value + r.total));
-    set('hint', ev ? 'Акциз: 1 € за кожну кВт·год батареї.' : 'Коефіцієнт віку: ' + r.k + '. Акциз: ' + Math.round(r.exciseEur).toLocaleString('uk-UA') + ' €.');
-    var t = 'Вітаю! Порахував розмитнення на avtoshop.store.\n' +
-      'Авто: ' + { petrol: 'бензин', hybrid: 'гібрид', diesel: 'дизель', electric: 'електро' }[i.fuel] + ', ' + i.made + ' р., ' + (ev ? i.kwh + ' кВт·год' : i.cc + ' см³') +
-      '\nЦіна зі збором і доставкою до кордону: ' + usdf(i.value) + '\nМитні платежі: ' + usdf(r.customs) + '\nХочу точний розрахунок. Лот: ';
-    send.href = 'https://t.me/akim0905?text=' + encodeURIComponent(t);
+    set('hint', ev ? t('Акциз: 1 € за кожну кВт·год батареї.', 'Акциз: 1 € за каждый кВт·ч батареи.') : t('Коефіцієнт віку: ', 'Коэффициент возраста: ') + r.k + '. Акциз: ' + Math.round(r.exciseEur).toLocaleString('uk-UA') + ' €.');
+    var msg = t('Вітаю! Порахував розмитнення на avtoshop.store.\n', 'Здравствуйте! Посчитал растаможку на avtoshop.store.\n') +
+      'Авто: ' + { petrol: 'бензин', hybrid: t('гібрид', 'гибрид'), diesel: 'дизель', electric: t('електро', 'электро') }[i.fuel] + ', ' + i.made + t(' р., ', ' г., ') + (ev ? i.kwh + t(' кВт·год', ' кВт·ч') : i.cc + ' см³') +
+      t('\nЦіна зі збором і доставкою до кордону: ', '\nЦена со сбором и доставкой до границы: ') + usdf(i.value) + t('\nМитні платежі: ', '\nТаможенные платежи: ') + usdf(r.customs) + t('\nХочу точний розрахунок. Лот: ', '\nХочу точный расчёт. Лот: ');
+    send.href = 'https://t.me/akim0905?text=' + encodeURIComponent(msg);
   }
 
   f.addEventListener('input', run);

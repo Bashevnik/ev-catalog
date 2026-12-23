@@ -40,6 +40,8 @@
 
   var f = root.document.querySelector('[data-turnkey]');
   if (!f || !duties) return;
+  var ru = root.document.documentElement.lang === 'ru'; // сторінки /ru/
+  var t = function (uk, r) { return ru ? r : uk; };
   var out = root.document.querySelector('[data-turnkey-out]');
   var send = out.querySelector('[data-turnkey-send]');
   var $ = function (n) { return f.elements[n]; };
@@ -64,15 +66,15 @@
   if ($('year').querySelector('option[value="' + arrive + '"]')) $('year').value = String(arrive);
 
   function problem(i, ev, own) {
-    if (!within(i.bid, 1, 1e6)) return 'Вкажіть ставку в доларах.';
-    if (own && !within(i.fee, 0, 1e6)) return 'Вкажіть збір аукціону в доларах.';
-    if (!within(i.ship, 0, 1e6)) return 'Вкажіть вартість доставки в доларах.';
-    if (ev && !within(i.kwh, 1, 300)) return 'Вкажіть ємність батареї, від 1 до 300 кВт·год.';
-    if (!ev && !within(i.cc, 300, 9000)) return 'Вкажіть об’єм у см³, наприклад 2000 для двигуна 2.0.';
-    if (!within(i.made, 1950, i.year)) return 'Перевірте рік випуску: він не може бути пізнішим за рік розмитнення.';
-    if (!within(i.usd, 1, 1000) || !within(i.eur, 1, 1000)) return 'Перевірте курс валют.';
-    if (i.extra !== null && !within(i.extra, 0, 1e6)) return 'Перевірте поле інших зборів аукціону.';
-    if (i.repair !== null && !within(i.repair, 0, 1e6)) return 'Перевірте суму ремонту.';
+    if (!within(i.bid, 1, 1e6)) return t('Вкажіть ставку в доларах.', 'Укажите ставку в долларах.');
+    if (own && !within(i.fee, 0, 1e6)) return t('Вкажіть збір аукціону в доларах.', 'Укажите сбор аукциона в долларах.');
+    if (!within(i.ship, 0, 1e6)) return t('Вкажіть вартість доставки в доларах.', 'Укажите стоимость доставки в долларах.');
+    if (ev && !within(i.kwh, 1, 300)) return t('Вкажіть ємність батареї, від 1 до 300 кВт·год.', 'Укажите ёмкость батареи, от 1 до 300 кВт·ч.');
+    if (!ev && !within(i.cc, 300, 9000)) return t('Вкажіть об’єм у см³, наприклад 2000 для двигуна 2.0.', 'Укажите объём в см³, например 2000 для двигателя 2.0.');
+    if (!within(i.made, 1950, i.year)) return t('Перевірте рік випуску: він не може бути пізнішим за рік розмитнення.', 'Проверьте год выпуска: он не может быть позже года растаможки.');
+    if (!within(i.usd, 1, 1000) || !within(i.eur, 1, 1000)) return t('Перевірте курс валют.', 'Проверьте курс валют.');
+    if (i.extra !== null && !within(i.extra, 0, 1e6)) return t('Перевірте поле інших зборів аукціону.', 'Проверьте поле других сборов аукциона.');
+    if (i.repair !== null && !within(i.repair, 0, 1e6)) return t('Перевірте суму ремонту.', 'Проверьте сумму ремонта.');
     return '';
   }
 
@@ -101,16 +103,16 @@
     set('auction', usdf(r.auction));
     set('ship', usdf(i.ship));
     set('customs', usdf(r.d.customs));
-    set('prate', r.d.rate ? r.d.rate + '%' : 'звільнено');
+    set('prate', r.d.rate ? r.d.rate + '%' : t('звільнено', 'освобождён'));
     set('pension', usdf(r.d.pension));
     set('papers', usdf(r.papers));
     row.hidden = !i.repair;
     set('repair', usdf(r.withRepair));
-    set('hint', 'Мито ' + usdf(r.d.duty) + ', акциз ' + usdf(r.d.excise) + ', ПДВ ' + usdf(r.d.vat) + '.');
-    send.href = 'https://t.me/akim0905?text=' + encodeURIComponent('Вітаю! Порахував авто зі США на avtoshop.store.\n' +
-      'Авто: ' + { petrol: 'бензин', hybrid: 'гібрид', diesel: 'дизель', electric: 'електро' }[i.fuel] + ', ' + i.made + ' р., ' + (ev ? i.kwh + ' кВт·год' : i.cc + ' см³') +
-      '\nСтавка: ' + usdf(i.bid) + '\nЗбори аукціону: ' + usdf(r.auction) + '\nДоставка: ' + usdf(i.ship) + '\nМитниця: ' + usdf(r.d.customs) +
-      '\nРазом до ремонту: ' + usdf(r.total) + '\nХочу точний розрахунок. Лот: ');
+    set('hint', t('Мито ', 'Пошлина ') + usdf(r.d.duty) + ', акциз ' + usdf(r.d.excise) + t(', ПДВ ', ', НДС ') + usdf(r.d.vat) + '.');
+    send.href = 'https://t.me/akim0905?text=' + encodeURIComponent(t('Вітаю! Порахував авто зі США на avtoshop.store.\n', 'Здравствуйте! Посчитал авто из США на avtoshop.store.\n') +
+      'Авто: ' + { petrol: 'бензин', hybrid: t('гібрид', 'гибрид'), diesel: 'дизель', electric: t('електро', 'электро') }[i.fuel] + ', ' + i.made + t(' р., ', ' г., ') + (ev ? i.kwh + t(' кВт·год', ' кВт·ч') : i.cc + ' см³') +
+      '\nСтавка: ' + usdf(i.bid) + t('\nЗбори аукціону: ', '\nСборы аукциона: ') + usdf(r.auction) + '\nДоставка: ' + usdf(i.ship) + t('\nМитниця: ', '\nТаможня: ') + usdf(r.d.customs) +
+      t('\nРазом до ремонту: ', '\nИтого до ремонта: ') + usdf(r.total) + t('\nХочу точний розрахунок. Лот: ', '\nХочу точный расчёт. Лот: '));
   }
 
   f.addEventListener('input', run);

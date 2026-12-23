@@ -5,6 +5,9 @@
 (function () {
   'use strict';
 
+  var ru = document.documentElement.lang === 'ru'; // сторінки /ru/
+  var t = function (uk, r) { return ru ? r : uk; };
+
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var saveData = (navigator.connection && navigator.connection.saveData) === true;
   var narrow = window.matchMedia('(max-width: 860px)').matches;
@@ -240,10 +243,10 @@
       sorted.forEach(function (c) { list.appendChild(c); });
 
       if (countEl) {
-        var word = countEl.dataset.count || 'позицій';
+        var word = countEl.dataset.count || t('позицій', 'позиций');
         countEl.textContent = shown === cards.length
           ? shown + ' ' + word
-          : shown + ' з ' + cards.length;
+          : shown + t(' з ', ' из ') + cards.length;
       }
       if (emptyEl) emptyEl.hidden = shown !== 0;
       var dirty = names.some(function (n) { return !!state[n]; }) || sort !== 'default';
@@ -363,7 +366,7 @@
         pageUrl.hash = link.getAttribute('data-lot-prefill');
         lotInput.value = pageUrl.href;
         if (lotStatus) {
-          lotStatus.textContent = 'Посилання на обране авто вже додано. Залиште контакт і відправте заявку.';
+          lotStatus.textContent = t('Посилання на обране авто вже додано. Залиште контакт і відправте заявку.', 'Ссылка на выбранное авто уже добавлена. Оставьте контакт и отправьте заявку.');
           lotStatus.classList.remove('is-error');
         }
       });
@@ -378,7 +381,7 @@
       try { parsed = new URL(raw); } catch (err) {}
       if (!parsed || (parsed.protocol !== 'http:' && parsed.protocol !== 'https:')) {
         if (lotStatus) {
-          lotStatus.textContent = 'Вставте повне посилання, яке починається з http:// або https://';
+          lotStatus.textContent = t('Вставте повне посилання, яке починається з http:// або https://', 'Вставьте полную ссылку, которая начинается с http:// или https://');
           lotStatus.classList.add('is-error');
         }
         if (lotInput) lotInput.focus();
@@ -387,7 +390,7 @@
       if (leadEndpoint) {
         var contact = (lotForm.elements.contact.value || '').trim();
         submitButton.disabled = true;
-        if (lotStatus) { lotStatus.textContent = 'Надсилаємо заявку…'; lotStatus.classList.remove('is-error'); }
+        if (lotStatus) { lotStatus.textContent = t('Надсилаємо заявку…', 'Отправляем заявку…'); lotStatus.classList.remove('is-error'); }
         try {
           var response = await fetch(leadEndpoint, {
             method: 'POST',
@@ -396,24 +399,24 @@
           });
           if (!response.ok) throw new Error('send failed');
           lotForm.reset();
-          if (lotStatus) lotStatus.textContent = 'Заявку надіслано. Ми звʼяжемося з вами за вказаним контактом.';
+          if (lotStatus) lotStatus.textContent = t('Заявку надіслано. Ми звʼяжемося з вами за вказаним контактом.', 'Заявка отправлена. Мы свяжемся с вами по указанному контакту.');
         } catch (err) {
-          if (lotStatus) { lotStatus.textContent = 'Не вдалося надіслати заявку. Спробуйте ще раз або напишіть нам у Telegram.'; lotStatus.classList.add('is-error'); }
+          if (lotStatus) { lotStatus.textContent = t('Не вдалося надіслати заявку. Спробуйте ще раз або напишіть нам у Telegram.', 'Не удалось отправить заявку. Попробуйте ещё раз или напишите нам в Telegram.'); lotStatus.classList.add('is-error'); }
         } finally { submitButton.disabled = false; }
         return;
       }
       if (!telegramBase) {
         if (lotStatus) {
-          lotStatus.textContent = 'Telegram тимчасово недоступний. Скористайтеся контактом у підвалі.';
+          lotStatus.textContent = t('Telegram тимчасово недоступний. Скористайтеся контактом у підвалі.', 'Telegram временно недоступен. Воспользуйтесь контактом внизу страницы.');
           lotStatus.classList.add('is-error');
         }
         return;
       }
 
-      var text = 'Прийшов з сайту AMERICAN DREAM. Цікавить цей автомобіль з Copart, IAAI або оголошення:\n' + parsed.href + '\nКонтакт: ' + (lotForm.elements.contact.value || '').trim();
+      var text = t('Прийшов з сайту AMERICAN DREAM. Цікавить цей автомобіль з Copart, IAAI або оголошення:\n', 'Пришёл с сайта AMERICAN DREAM. Интересует этот автомобиль с Copart, IAAI или из объявления:\n') + parsed.href + '\nКонтакт: ' + (lotForm.elements.contact.value || '').trim();
       var target = telegramBase + (telegramBase.indexOf('?') > -1 ? '&' : '?') + 'text=' + encodeURIComponent(text);
       if (lotStatus) {
-        lotStatus.textContent = 'Відкриваємо Telegram з готовим повідомленням…';
+        lotStatus.textContent = t('Відкриваємо Telegram з готовим повідомленням…', 'Открываем Telegram с готовым сообщением…');
         lotStatus.classList.remove('is-error');
       }
       window.open(target, '_blank', 'noopener,noreferrer');
@@ -421,7 +424,7 @@
 
     if (lotInput && lotStatus) {
       lotInput.addEventListener('input', function () {
-        lotStatus.textContent = leadEndpoint ? 'Ми використаємо контакт лише для відповіді на вашу заявку.' : 'Посилання не зберігається на сайті — воно лише підставляється у повідомлення.';
+        lotStatus.textContent = leadEndpoint ? t('Ми використаємо контакт лише для відповіді на вашу заявку.', 'Мы используем контакт только для ответа на вашу заявку.') : t('Посилання не зберігається на сайті — воно лише підставляється у повідомлення.', 'Ссылка не хранится на сайте: она только подставляется в сообщение.');
         lotStatus.classList.remove('is-error');
       });
     }
