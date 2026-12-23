@@ -59,7 +59,7 @@ const ice = duties({ value: 15000, fuel: 'petrol', cc: 2000, made: 2023, year: 2
 
 const pages = [
 {
-  slug: 'avto-zi-ssha-pid-klyuch', type: 'Service', crumb: 'Авто зі США під ключ',
+  slug: 'avto-zi-ssha-pid-klyuch', rel: ['skilky-koshtuye-pryhnaty-avto-zi-ssha','perevirka-avto-za-vin-kodom','reyestratsiya-avto-zi-ssha','avto-zi-ssha-do-10000-dolariv'], type: 'Service', crumb: 'Авто зі США під ключ',
   title: 'Авто зі США під ключ: що входить, етапи, строки, розрахунок',
   desc: 'Авто зі США під ключ з Copart та IAAI: перевірка лота, викуп, доставка, розмитнення. Рахуємо суму під конкретний лот до угоди. Надішліть посилання.',
   h1: 'Авто зі США під&nbsp;ключ', sub: 'Перевіряємо лот, рахуємо повну суму, викуповуємо авто й доставляємо в Україну. Ви знаєте бюджет до ставки, а не після.',
@@ -115,7 +115,7 @@ const pages = [
   ],
 },
 {
-  slug: 'skilky-koshtuye-pryhnaty-avto-zi-ssha', type: 'Article', crumb: 'Скільки коштує пригнати авто зі США',
+  slug: 'skilky-koshtuye-pryhnaty-avto-zi-ssha', rel: ['kalkulyator-rozmytnennya-avto','avto-zi-ssha-do-10000-dolariv','rozmytnennya-avto','reyestratsiya-avto-zi-ssha'], type: 'Article', crumb: 'Скільки коштує пригнати авто зі США',
   title: 'Скільки коштує пригнати авто зі США в Україну у 2027 році',
   desc: `Повний розклад витрат: аукціонний збір, доставка, мито, акциз, ПДВ, пенсійний збір. Приклад: ставка $8 000 дає близько $${r100(exSum).toLocaleString('uk-UA').replace(/\s/g, ' ')} до реєстрації.`,
   h1: 'Скільки коштує пригнати авто зі&nbsp;США', sub: `Коротка відповідь: у 2–3 рази більше за ставку на аукціоні. Ставка ${$(bid)} за бензинове авто 2.0 дає близько ${$(r100(exSum))} до реєстрації в Україні.`,
@@ -192,10 +192,10 @@ const pages = [
   ],
 },
 {
-  slug: 'kalkulyator-rozmytnennya-avto', type: 'WebApplication', crumb: 'Калькулятор розмитнення авто', calc: true,
+  slug: 'kalkulyator-rozmytnennya-avto', rel: ['rozmytnennya-avto','rozmytnennya-hibryda','skilky-koshtuye-pryhnaty-avto-zi-ssha','rozmytnennya-avto-dlya-viyskovykh'], type: 'WebApplication', crumb: 'Калькулятор розмитнення авто', calc: true,
   title: 'Калькулятор розмитнення авто зі США 2027: мито, акциз, ПДВ',
-  desc: 'Порахуйте розмитнення авто онлайн: мито, акциз, ПДВ і пенсійний збір за ставками 2026–2027 років і курсом НБУ. Бензин, дизель, електро. Без реєстрації.',
-  h1: 'Калькулятор розмитнення авто', sub: 'Мито, акциз, ПДВ і пенсійний збір за чинними ставками та курсом НБУ на сьогодні. Для бензину, дизеля й електромобілів.',
+  desc: 'Порахуйте розмитнення авто онлайн: мито, акциз, ПДВ і пенсійний збір за ставками 2026–2027 років і курсом НБУ. Бензин, дизель, гібрид, електро.',
+  h1: 'Калькулятор розмитнення авто', sub: 'Мито, акциз, ПДВ і пенсійний збір за чинними ставками та курсом НБУ на сьогодні. Для бензину, дизеля, гібридів та електромобілів.',
   img: 'media/stock/page-charge.webp', alt: 'Електромобілі на зарядній станції',
   cta: ['#calc', 'Порахувати'], cta2: ['#formula', 'Як рахуємо'],
   card: 'Калькулятор розмитнення', cardText: 'Мито, акциз, ПДВ за курсом НБУ',
@@ -208,7 +208,7 @@ const pages = [
         <div class="tcalc__grid">
           <div class="field"><label for="c-price">Ціна авто зі збором аукціону, $</label><input id="c-price" name="price" type="text" inputmode="decimal" value="9050"></div>
           <div class="field"><label for="c-ship">Доставка до кордону України, $</label><input id="c-ship" name="ship" type="text" inputmode="decimal" value="3500"></div>
-          <div class="field"><label for="c-fuel">Двигун</label><select id="c-fuel" name="fuel"><option value="petrol">Бензин</option><option value="diesel">Дизель</option><option value="electric">Електро</option></select></div>
+          <div class="field"><label for="c-fuel">Двигун</label><select id="c-fuel" name="fuel"><option value="petrol">Бензин</option><option value="diesel">Дизель</option><option value="hybrid">Гібрид</option><option value="electric">Електро</option></select></div>
           <div class="field" data-cc><label for="c-cc">Об’єм, см³</label><input id="c-cc" name="cc" type="text" inputmode="numeric" value="2000"></div>
           <div class="field" data-kwh hidden><label for="c-kwh">Батарея, кВт·год</label><input id="c-kwh" name="kwh" type="text" inputmode="decimal" value="75"></div>
           <div class="field"><label for="c-made">Рік випуску</label><input id="c-made" name="made" type="text" inputmode="numeric" maxlength="4" value="2022"></div>
@@ -232,7 +232,7 @@ const pages = [
         <a class="btn btn--light" href="https://t.me/akim0905" data-duty-send rel="noopener" target="_blank"><span>Надіслати розрахунок у Telegram</span>${A}</a>
       </div>
     </div>
-    <p class="tcalc__foot">Розрахунок довідковий: остаточну суму визначає митниця. Гібриди рахуємо вручну: надішліть лот у Telegram. Море й дорогу можна оцінити в ${src('https://new.calculator.mitridat-container.com/calculator/usa', 'калькуляторі перевізника')}.</p>
+    <p class="tcalc__foot">Розрахунок довідковий: остаточну суму визначає митниця. Гібрид рахується за об’ємом бензинового двигуна. Море й дорогу можна оцінити в ${src('https://new.calculator.mitridat-container.com/calculator/usa', 'калькуляторі перевізника')}.</p>
   </div>
 </section>` + sec('formula', 'Формула', 'Як рахується розмитнення авто', `
       <ol class="nums">
@@ -263,7 +263,7 @@ const pages = [
   ],
 },
 {
-  slug: 'elektromobili-zi-ssha', type: 'Article', crumb: 'Електромобілі зі США',
+  slug: 'elektromobili-zi-ssha', rel: ['tesla-cybertruck-tsina','rozmytnennya-hibryda','kalkulyator-rozmytnennya-avto','perevirka-avto-za-vin-kodom'], type: 'Article', crumb: 'Електромобілі зі США',
   title: 'Електромобілі та Tesla зі США: розмитнення, перевірка, ризики',
   desc: 'Tesla та інші електромобілі зі США: скільки коштує розмитнення після повернення ПДВ, як перевірити батарею за лотом, що з зарядкою в Україні.',
   h1: 'Електромобілі й Tesla зі&nbsp;США', sub: 'Мито 0% і мінімальний акциз, але з 2026 року повернувся ПДВ 20%. Розбираємо, коли електромобіль із аукціону має сенс і що перевірити до ставки.',
@@ -302,7 +302,7 @@ const pages = [
         <li><strong>Tesla Cybertruck.</strong> У нас є два приклади 2024 року з ціною в оголошенні $70&nbsp;999: ${link('/#auto-cybertruck-2024-base-40504287', 'Base')} і ${link('/#auto-cybertruck-2024-first-40294782', 'First')}.</li>
         <li><strong>Ford Mustang Mach-E, Chevrolet Bolt, Hyundai Ioniq 5, Kia EV6.</strong> Часто дешевші за Tesla, але деталі кузова шукати довше.</li>
       </ul>
-      <p>Гібриди рахують інакше: у них є двигун внутрішнього згоряння, мито становить 10%, пільг електромобіля немає.</p>
+      <p>Гібриди рахують інакше: у них є двигун внутрішнього згоряння, мито становить 10%, пільг електромобіля немає. Подробиці: ${link('/rozmytnennya-hibryda/', 'розмитнення гібрида')}, ${link('/tesla-cybertruck-tsina/', 'ціна Cybertruck')}.</p>
       <p class="sources">Джерела: ${L.tariff}, коди 8703&nbsp;80; ${L.pku}, пп. 215.3.5-1; ${L.ev}; ${L.pf}, п. 12.</p>`, 'section--paper2'),
   faqTitle: 'Про електромобілі зі США',
   faq: [
@@ -314,7 +314,7 @@ const pages = [
   ],
 },
 {
-  slug: 'yak-kupyty-avto-na-copart-iaai', type: 'Article', crumb: 'Як купити авто на Copart та IAAI',
+  slug: 'yak-kupyty-avto-na-copart-iaai', rel: ['salvage-title','perevirka-avto-za-vin-kodom','avto-zi-ssha-do-10000-dolariv','avto-zi-ssha-pid-klyuch'], type: 'Article', crumb: 'Як купити авто на Copart та IAAI',
   title: 'Як купити авто на Copart та IAAI з України: покроково',
   desc: 'Як купити авто на Copart та IAAI: чи потрібен брокер, що означають Salvage, Run and Drive, «на затвердженні», як читати лот і не переплатити.',
   h1: 'Як купити авто на Copart та&nbsp;IAAI', sub: 'Copart і IAAI продають авто страхових компаній онлайн. Пояснюємо, як читати лот, що означають статуси й де губляться гроші.',
@@ -368,7 +368,7 @@ const pages = [
   ],
 },
 {
-  slug: 'rozmytnennya-avto-dlya-viyskovykh', type: 'Article', crumb: 'Розмитнення авто для військових',
+  slug: 'rozmytnennya-avto-dlya-viyskovykh', rel: ['rozmytnennya-avto','kalkulyator-rozmytnennya-avto','reyestratsiya-avto-zi-ssha','rozmytnennya-hibryda'], type: 'Article', crumb: 'Розмитнення авто для військових',
   title: 'Розмитнення авто для військових та УБД: чи є пільги зараз',
   desc: 'Чи є пільгове розмитнення авто для військових і УБД на кінець 2026 року. Що каже закон, як везуть авто для частини без податків і скільки коштує для себе.',
   h1: 'Розмитнення авто для&nbsp;військових та&nbsp;УБД', sub: 'Коротко: особистої пільги зараз немає. Без податків можна ввезти лише авто, яке фонд або громадська організація передає військовій частині.',
@@ -414,4 +414,5 @@ const pages = [
   ],
 },
 ];
+pages.push(...require('./pages2.cjs')({ sec, brief, steps, table, link, src, L, R, $, n, duties, paper, COST, CALC, KEY, EVP, AUC, MIL, UPDATED_UA }));
 module.exports = { pages, UPDATED, UPDATED_UA };

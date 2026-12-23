@@ -66,7 +66,7 @@
     set('sum', usdf(i.value + r.total));
     set('hint', ev ? 'Акциз: 1 € за кожну кВт·год батареї.' : 'Коефіцієнт віку: ' + r.k + '. Акциз: ' + Math.round(r.exciseEur).toLocaleString('uk-UA') + ' €.');
     var t = 'Вітаю! Порахував розмитнення на avtoshop.store.\n' +
-      'Авто: ' + { petrol: 'бензин', diesel: 'дизель', electric: 'електро' }[i.fuel] + ', ' + i.made + ' р., ' + (ev ? i.kwh + ' кВт·год' : i.cc + ' см³') +
+      'Авто: ' + { petrol: 'бензин', hybrid: 'гібрид', diesel: 'дизель', electric: 'електро' }[i.fuel] + ', ' + i.made + ' р., ' + (ev ? i.kwh + ' кВт·год' : i.cc + ' см³') +
       '\nЦіна зі збором і доставкою до кордону: ' + usdf(i.value) + '\nМитні платежі: ' + usdf(r.customs) + '\nХочу точний розрахунок. Лот: ';
     send.href = 'https://t.me/akim0905?text=' + encodeURIComponent(t);
   }

@@ -2,7 +2,7 @@
    Форма, підвал і шапка беруться з index.html, щоб контакти були в одному місці. */
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..'), SITE = 'https://avtoshop.store/';
-const V = '20261223-2';
+const V = '20261223-3';
 const { pages, UPDATED, UPDATED_UA } = require('./pages.cjs');
 const index = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
@@ -69,7 +69,7 @@ const nav = slug => `<a class="skip" href="#main">До основного вмі
   </div>
 </header>`;
 
-const cards = slug => pages.filter(p => p.slug !== slug).slice(0, 4).map(p => `<a class="guide" href="/${p.slug}/"><strong>${p.card}</strong><span>${p.cardText}</span>${ARROW}</a>`).join('\n      ');
+const cards = slug => ((pages.find(p => p.slug === slug).rel || []).map(r => { const p = pages.find(x => x.slug === r); if (!p) throw new Error('rel: ' + r); return p; }).concat(pages.filter(p => p.slug !== slug)).filter((p, i, a) => a.indexOf(p) === i)).slice(0, 4).map(p => `<a class="guide" href="/${p.slug}/"><strong>${p.card}</strong><span>${p.cardText}</span>${ARROW}</a>`).join('\n      ');
 
 const render = p => `${head(p)}
 <body>
@@ -117,7 +117,7 @@ ${form}
 </main>
 ${foot}
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
-<script src="/assets/app.js?v=${V}" defer></script>${p.calc ? `\n<script src="/assets/calc.js?v=${V}" defer></script>` : ''}
+<script src="/assets/app.js?v=${V}" defer></script>${p.calc ? `\n<script src="/assets/calc.js?v=${V}" defer></script>` : ''}${p.vin ? `\n<script src="/assets/vin.js?v=${V}" defer></script>` : ''}
 </body>
 </html>
 `;

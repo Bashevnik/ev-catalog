@@ -1728,3 +1728,20 @@ select { cursor: pointer; }
 }
 /* світлі кадри: меню й заголовок мають читатися на будь-якому фото */
 .phero .hero__scrim { background: linear-gradient(180deg, rgba(14,17,21,.78) 0, rgba(14,17,21,.34) 190px, rgba(14,17,21,.2) 55%, rgba(14,17,21,.5) 100%), linear-gradient(90deg, rgba(14,17,21,.74) 0, rgba(14,17,21,.5) 45%, rgba(14,17,21,.08) 100%); }
+.tcalc__grid--one { grid-template-columns: 1fr; }
+.tcalc__grid--one input { letter-spacing: .06em; text-transform: uppercase; }
+.tcalc__grid--one input::placeholder { text-transform: none; }
+.tcalc__go { margin-top: 28px; }
+.tcalc__name { margin: 0; font: 500 clamp(1.7rem, 3vw, 2.6rem)/1.12 var(--font-display); letter-spacing: -.02em; }
+[data-vin-out] dl:empty { display: none; }
+[data-vin-out] dd { text-align: right; white-space: normal; }
+.foot__nav { gap: clamp(28px, 3vw, 52px); }
+@media (max-width: 1180px) { .foot__top { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .foot__nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 20px; } .foot__nav > :last-child { grid-column: 1 / -1; } }
+@media (max-width: 560px) {
+  .tbl table { font-size: .8125rem; line-height: 1.45; }
+  .tbl th, .tbl td { padding: 10px 7px; hyphens: auto; }
+  .tbl th:first-child, .tbl td:first-child { padding-left: 12px; }
+  .tbl thead th, .tbl caption { font-size: .75rem; }
+  .tcalc__go { width: 100%; }
+}
