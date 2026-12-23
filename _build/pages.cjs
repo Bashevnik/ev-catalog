@@ -1,4 +1,4 @@
-const { duties } = require('../assets/calc.js');
+const { duties, age } = require('../assets/calc.js');
 const { buyerFee, onlineFee, auctionFee, estimate, SERVICE, TITLE } = require('../assets/turnkey.js');
 const UPDATED = '2026-12-23', UPDATED_UA = '23 грудня 2026';
 const R = { usd: 45.1318, eur: 48.3037 }; // НБУ, 23.12.2026
@@ -415,6 +415,8 @@ const pages = [
   ],
 },
 ];
-pages.push(...require('./pages2.cjs')({ sec, brief, steps, table, link, src, L, R, $, n, duties, paper, COST, CALC, KEY, EVP, AUC, MIL, UPDATED_UA }));
-pages.push(...require('./pages3.cjs')({ sec, brief, table, link, L, R, $, n, COST, CALC, KEY, AUC, low, high }));
-module.exports = { pages, UPDATED, UPDATED_UA };
+/* h — спільні помічники й цифри; pages2 додає h.D, pages3 додає h.T, ru.cjs бере звідти ті самі розрахунки */
+const h = { sec, brief, steps, table, link, src, L, R, $, n, r100, duties, age, bid, fees, ship, ex, paper, exSum, cars, ev, low, high, estimate, buyerFee, onlineFee, auctionFee, SERVICE, TITLE, COST, CALC, KEY, EVP, AUC, MIL, UPDATED_UA };
+pages.push(...require('./pages2.cjs')(h));
+pages.push(...require('./pages3.cjs')(h));
+module.exports = { pages, ru: require('./ru.cjs')(h), UPDATED, UPDATED_UA };

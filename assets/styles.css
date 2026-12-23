@@ -372,6 +372,12 @@ p:last-child { margin-bottom: 0; }
 .nav[data-open="true"] .nav__burger span:nth-child(2) { opacity: 0; }
 .nav[data-open="true"] .nav__burger span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
+/* перемикач мови: останній пункт меню */
+.nav__lang { display: flex; align-items: center; gap: 10px; font: 400 .9375rem/1 var(--font-ui); }
+.nav__lang [aria-current] { font-weight: 600; }
+.nav__lang > :first-child { padding-right: 10px; border-right: 1px solid currentColor; }
+.nav__lang > a:first-child { padding-block: 0; }
+
 @media (max-width: 960px) {
   .nav__cta { display: none; }
 }
@@ -407,6 +413,9 @@ p:last-child { margin-bottom: 0; }
     padding: 18px 0;
     border-bottom: 1px solid var(--line);
   }
+  .nav__lang { gap: 16px; padding-top: 14px; font-size: 1.125rem; }
+  .nav__lang > :first-child { padding-right: 16px; }
+  .nav__links .nav__lang a { font: inherit; padding-block: 12px; border-bottom: 0; }
   .nav[data-open="true"] {
     background: rgba(255,254,250,.94);
     backdrop-filter: saturate(1.35) blur(18px);

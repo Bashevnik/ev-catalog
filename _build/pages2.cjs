@@ -25,6 +25,7 @@ const r100 = x => Math.floor(x / 100) * 100;
 const g = (cc, y) => d(12000, 'petrol', cc, y);
 const hyb = [['Toyota RAV4 Hybrid 2.5, 2021', 17000, 2500, 2021], ['Ford Escape Hybrid 2.5, 2020', 12000, 2500, 2020], ['Toyota Prius 1.8, 2019', 11000, 1800, 2019]];
 const h1 = d(12000, 'petrol', 2500, 2020), h2 = d(12000, 'electric', 60, 2020), h3 = d(12000, 'petrol', 1500, 2020);
+h.D = { g, S }; // для ru.cjs
 const ct = [50000, 60000, 70000].map(v => [v, d(v, 'electric', 123, 2024)]);
 
 return [

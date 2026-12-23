@@ -13,6 +13,7 @@ const kinds = [
 const ev = kinds[3][1];
 const steps = IAAI.filter(([b]) => b >= 1000);
 const span = (from, to) => `$${n(from)}–${n(to - 1)}`;
+h.T = { calc, car, x, bids, kinds, steps, span, about, range }; // для ru.cjs
 const B10 = '/avto-zi-ssha-do-10000-dolariv/';
 
 return [{
