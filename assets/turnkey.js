@@ -7,18 +7,23 @@
 
   /* Standard Volume Buyer Fees, IAAI, з 04.11.2024: [ціна продажу від, збір]; від $15 000 — 7,5% */
   var IAAI = [[0, 25], [50, 45], [100, 80], [200, 130], [300, 137.5], [350, 145], [400, 175], [450, 185], [500, 205], [550, 210], [600, 240], [700, 270], [800, 295], [900, 320], [1000, 375], [1200, 395], [1300, 410], [1400, 430], [1500, 445], [1600, 465], [1700, 485], [1800, 510], [2000, 535], [2400, 570], [2500, 610], [3000, 655], [3500, 705], [4000, 725], [4500, 750], [5000, 775], [5500, 800], [6000, 825], [6500, 845], [7000, 880], [7500, 900], [8000, 925], [8500, 945], [10000, 1000]];
+  /* Live Online Bid Fee, IAAI, з 04.11.2024 (на сторінці тарифів це зображення): [ціна продажу від, збір] */
+  var ONLINE = [[0, 0], [100, 50], [500, 65], [1000, 85], [1500, 95], [2000, 110], [4000, 125], [6000, 145], [8000, 160]];
   var SERVICE = 105, TITLE = 20; // з 01.10.2026
   var PAPERS_UAH = 4500; // сертифікат і сервісний центр, орієнтовно
 
-  function buyerFee(bid) {
-    if (bid >= 15000) return bid * 0.075;
+  function step(scale, bid) {
     var fee = 0;
-    IAAI.forEach(function (r) { if (bid >= r[0]) fee = r[1]; });
+    scale.forEach(function (r) { if (bid >= r[0]) fee = r[1]; });
     return fee;
   }
+  function buyerFee(bid) {
+    return bid >= 15000 ? bid * 0.075 : step(IAAI, bid);
+  }
+  function onlineFee(bid) { return step(ONLINE, bid); }
 
-  /* усе, що IAAI бере понад ставку, без збору за онлайн-ставку */
-  function auctionFee(bid) { return buyerFee(bid) + SERVICE + TITLE; }
+  /* збір покупця, за онлайн-ставку, сервісний і за документи; без паливної надбавки й зберігання */
+  function auctionFee(bid) { return buyerFee(bid) + onlineFee(bid) + SERVICE + TITLE; }
 
   /* i: bid, ship, extra, repair USD; fee — свій збір аукціону замість шкали IAAI; решта як у duties() */
   function estimate(i) {
@@ -31,7 +36,7 @@
     return { auction: auction, value: value, d: d, papers: papers, total: total, withRepair: total + (i.repair || 0) };
   }
 
-  if (node) { module.exports = { buyerFee: buyerFee, auctionFee: auctionFee, SERVICE: SERVICE, TITLE: TITLE, estimate: estimate, IAAI: IAAI }; return; }
+  if (node) { module.exports = { buyerFee: buyerFee, onlineFee: onlineFee, auctionFee: auctionFee, SERVICE: SERVICE, TITLE: TITLE, estimate: estimate, IAAI: IAAI }; return; }
 
   var f = root.document.querySelector('[data-turnkey]');
   if (!f || !duties) return;

@@ -1,5 +1,5 @@
 const { duties } = require('../assets/calc.js');
-const { buyerFee, auctionFee, estimate, SERVICE, TITLE } = require('../assets/turnkey.js');
+const { buyerFee, onlineFee, auctionFee, estimate, SERVICE, TITLE } = require('../assets/turnkey.js');
 const UPDATED = '2026-12-23', UPDATED_UA = '23 грудня 2026';
 const R = { usd: 45.1318, eur: 48.3037 }; // НБУ, 23.12.2026
 const n = x => Math.round(x).toLocaleString('uk-UA').replace(/\s/g, '&nbsp;');
@@ -124,7 +124,7 @@ const pages = [
   cta: ['#telegram', 'Порахувати мій лот'], cta2: ['#example', 'Дивитися приклад'],
   card: 'Скільки коштує пригнати авто', cardText: 'Усі витрати рядок за рядком',
   body: () => brief([
-    ['Аукціонний збір', `${$(buyerFee(2000))}–${n(buyerFee(14999))} при ставці від $2&nbsp;000 до $15&nbsp;000 на IAAI, вище 7,5% від ціни.`],
+    ['Аукціонний збір', `${$(auctionFee(2000))}–${n(auctionFee(14999))} разом при онлайн-ставці від $2&nbsp;000 до $15&nbsp;000 на IAAI. Вище головний збір становить 7,5% від ціни.`],
     ['Доставка в Україну', `Приблизно ${$(r100(low))}–${n(r100(high))} з дорогою по США, морем і портами.`],
     ['Митниця', 'Мито 10%, акциз за формулою, ПДВ 20%. Для електромобіля мито 0%.'],
     ['Реєстрація', 'Пенсійний збір 3–5% від вартості, сертифікат і номери.'],
@@ -132,7 +132,7 @@ const pages = [
       <p>Бензин 2.0, 2022 рік випуску, викуп на IAAI, розмитнення у 2027 році, курс НБУ на 23.12.2026. Доставку до кордону взято як ${$(ship)}.</p>
       ${table(['Стаття', 'Сума'], [
         ['Ставка на аукціоні', $(bid)],
-        ['Збір IAAI: покупця, сервісний, за документи', $(fees)],
+        [`Збори IAAI: ${n(buyerFee(bid))} + ${onlineFee(bid)} + ${SERVICE} + ${TITLE}`, $(fees)],
         ['Доставка до кордону України', $(ship)],
         ['Мито 10%', $(ex.duty)],
         [`Акциз: 50 € × 2,0 × ${ex.k}`, `${$(ex.excise)} (${n(ex.exciseEur)}&nbsp;€)`],
@@ -141,11 +141,11 @@ const pages = [
         ['Сертифікат і реєстрація, орієнтовно', $(paper)],
         ['<b>Разом до ремонту</b>', `<b>${$(exSum)}</b>`],
       ], 'Повний розрахунок авто за $8 000')}
-      <p>У таблиці немає збору за онлайн-ставку, ремонту й оплати послуг компанії. Нашу послугу називаємо в розрахунку під конкретний лот, до підписання договору. Свою ставку підставте в ${link(FULL, 'калькулятор авто зі США під ключ')}.</p>`)
+      <p>Збори IAAI: покупця, за онлайн-ставку, сервісний і за документи. У таблиці немає паливної надбавки аукціону, ремонту й оплати послуг компанії. Нашу послугу називаємо в розрахунку під конкретний лот, до підписання договору. Свою ставку підставте в ${link(FULL, 'калькулятор авто зі США під ключ')}.</p>`)
   + sec('auction', 'Стаття 1', 'Аукціонний збір', `
       <p>Аукціон бере гроші з покупця понад ставку. IAAI публікує тарифи відкрито, у Copart схожа ступінчаста таблиця, вона залежить від типу акаунта й документів на авто.</p>
-      ${table(['Ціна продажу', 'Збір покупця IAAI'], [
-        ['$2&nbsp;000–2&nbsp;399', $(buyerFee(2000))], ['$5&nbsp;000–5&nbsp;499', $(buyerFee(5000))], ['$8&nbsp;000–8&nbsp;499', $(buyerFee(8000))], ['$10&nbsp;000–14&nbsp;999', $(buyerFee(10000))], ['від $15&nbsp;000', '7,5% від ціни'],
+      ${table(['Ціна продажу', 'Збір покупця', 'Онлайн-ставка'], [
+        ['$2&nbsp;000–2&nbsp;399', $(buyerFee(2000)), $(onlineFee(2000))], ['$5&nbsp;000–5&nbsp;499', $(buyerFee(5000)), $(onlineFee(5000))], ['$8&nbsp;000–8&nbsp;499', $(buyerFee(8000)), $(onlineFee(8000))], ['$10&nbsp;000–14&nbsp;999', $(buyerFee(10000)), $(onlineFee(10000))], ['від $15&nbsp;000', '7,5% від ціни', $(onlineFee(15000))],
       ], 'Стандартний збір IAAI для покупця з ліцензією')}
       <p>Тут п’ять ступенів для орієнтиру, повна шкала є на сторінці ${link(FULL + '#fee', 'калькулятора авто зі США')}. Додатково: ${$(SERVICE)} сервісного збору за авто (з 1 жовтня 2026) і ${$(TITLE)} за оформлення документа. Джерело: ${L.iaai}.</p>`, 'section--paper2')
   + sec('delivery', 'Стаття 2', 'Доставка зі США в Україну', `
@@ -207,7 +207,7 @@ const pages = [
       <form class="tcalc__form" data-duty-calc novalidate>
         <h2 class="h3">Параметри авто</h2>
         <div class="tcalc__grid">
-          <div class="field"><label for="c-price">Ціна авто зі збором аукціону, $</label><input id="c-price" name="price" type="text" inputmode="decimal" value="9050"></div>
+          <div class="field"><label for="c-price">Ціна авто зі збором аукціону, $</label><input id="c-price" name="price" type="text" inputmode="decimal" value="${bid + fees}"></div>
           <div class="field"><label for="c-ship">Доставка до кордону України, $</label><input id="c-ship" name="ship" type="text" inputmode="decimal" value="3500"></div>
           <div class="field"><label for="c-fuel">Двигун</label><select id="c-fuel" name="fuel"><option value="petrol">Бензин</option><option value="diesel">Дизель</option><option value="hybrid">Гібрид</option><option value="electric">Електро</option></select></div>
           <div class="field" data-cc><label for="c-cc">Об’єм, см³</label><input id="c-cc" name="cc" type="text" inputmode="numeric" value="2000"></div>
@@ -324,7 +324,7 @@ const pages = [
   card: 'Як купити на Copart та IAAI', cardText: 'Статуси, документи, помилки',
   body: () => brief([
     ['Хто може купити', 'Зареєстрований учасник. Багато лотів доступні лише дилерам з ліцензією або через брокера.'],
-    ['Скільки зверху', `Збір аукціону. На IAAI це ${$(buyerFee(5000))} за авто ціною $5&nbsp;000, плюс ${$(SERVICE)} сервісного збору і ${$(TITLE)} за документи.`],
+    ['Скільки зверху', `Збір аукціону. На IAAI це ${$(buyerFee(5000))} за авто ціною $5&nbsp;000, плюс ${$(onlineFee(5000))} за онлайн-ставку, ${$(SERVICE)} сервісного збору і ${$(TITLE)} за документи.`],
     ['Головний ризик', 'Приховані пошкодження й документ, з яким авто не поставити на облік.'],
     ['Де дивитися', 'copart.com та iaai.com: каталоги відкриті без реєстрації.'],
   ]) + sec('what', 'Аукціони', 'Що таке Copart та IAAI', `
