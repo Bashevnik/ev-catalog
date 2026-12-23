@@ -17,9 +17,12 @@
     return fee;
   }
 
+  /* усе, що IAAI бере понад ставку, без збору за онлайн-ставку */
+  function auctionFee(bid) { return buyerFee(bid) + SERVICE + TITLE; }
+
   /* i: bid, ship, extra, repair USD; fee — свій збір аукціону замість шкали IAAI; решта як у duties() */
   function estimate(i) {
-    var fee = i.fee == null ? buyerFee(i.bid) + SERVICE + TITLE : i.fee;
+    var fee = i.fee == null ? auctionFee(i.bid) : i.fee;
     var auction = fee + (i.extra || 0);
     var value = i.bid + auction + i.ship;
     var d = duties({ value: value, fuel: i.fuel, cc: i.cc, kwh: i.kwh, made: i.made, year: i.year, usd: i.usd, eur: i.eur });
@@ -28,7 +31,7 @@
     return { auction: auction, value: value, d: d, papers: papers, total: total, withRepair: total + (i.repair || 0) };
   }
 
-  if (node) { module.exports = { buyerFee: buyerFee, estimate: estimate, IAAI: IAAI }; return; }
+  if (node) { module.exports = { buyerFee: buyerFee, auctionFee: auctionFee, SERVICE: SERVICE, TITLE: TITLE, estimate: estimate, IAAI: IAAI }; return; }
 
   var f = root.document.querySelector('[data-turnkey]');
   if (!f || !duties) return;
